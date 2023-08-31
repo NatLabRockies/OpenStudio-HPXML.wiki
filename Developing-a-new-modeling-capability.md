@@ -1,5 +1,7 @@
 # General steps:
-**Step 1.** Update [HPXML Schema](https://hpxml.nrel.gov/datadictionary/3.1.0/) if needed.
+Follow these general steps to develop and add new modeling capability to OpenStudio-HPXML. Before you begin, make sure to clone the latest version of the OpenStudio-HPXML repository on your local machine and create a new branch. 
+
+**Step 1.** Update [HPXML Schema] if needed.
 * Look for an already existing model that you could build on top of (in which case HPXML Schema modification is **not** necessary), or make a determination if a completely new model is required (in which case the HPXML schema modification **is** necessary).
 * In an HPXML file, the order of elements matters (elements must occur in a certain order going from top to down, agreeing with the order specified in the HPXML Schema).
 
@@ -18,7 +20,11 @@
 * It is important to remember that in an HPXML file, the order of elements must follow the order specified in the HPXML Schema.
 * Within the HPXML ruby class, search for (or create a new) class with associated attributes. T
 
-**Step 4.** Create (or update) a test/sample HPXML file that exercises the new feature. Update the ... [TODO]
+**Step 4.** Create (or update) a test/sample HPXML file that exercises the new feature.
+* If the new modeling feature closely matches with an already existing model, copying and modifying a sample file with similar model may be the fastest and easiest approach.
+* Even when adding a completely new feature, modifying or adding to an existing base HPXML file ([base.xml](workflow/sample_files/base.xml)) may be the fastest and easiest approach. 
+* Introduce your new element in the newly created sample file with valid inputs in the [OpenStudio-HPXML/workflow/sample_files](workflow/sample_files) folder.
+* In a command line terminal, run the newly created OpenStudio-HPXML sample file using the command: `C./openstudio-<version_number>/bin/openstudio.exe <path_to_your_local_OpenStudio-HPXML_repository/workflow/run_simulation.rb -x <path_to_your_newly_created_HPXML_sample_file> --<options>`. You may get errors and warnings which need to be resolved. Try introducing some invalid inputs and verify that you get corresponding errors.
 
 **Step 5.** Update the [workflow inputs documentation](https://github.com/NREL/OpenStudio-HPXML/blob/master/docs/source/workflow_inputs.rst) to describe the new inputs and its data type, constraints, etc.
 * In OpenStudio-HPXML, the documentation is written in a restructured text (.rst) file.
