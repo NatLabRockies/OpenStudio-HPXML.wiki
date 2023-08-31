@@ -4,7 +4,7 @@ Follow these general steps to develop and add new modeling capability to OpenStu
 **Step 1.** Update [HPXML Schema](HPXMLtoOpenStudio/resources/hpxml_schema/HPXML.xsd) if needed.
 * Look for an already existing model that you could build on top of (in which case HPXML Schema modification is **not** necessary), or make a determination if a completely new model is required (in which case the HPXML schema modification **is** necessary).
 * Look through the [HPXML Data Dictionary](https://hpxml.nrel.gov/datadictionary/3.1.0/) to check what is already available in HPXML and the required HPXML Schema ordering of elements in an HPXML file.
-* In an HPXML file, the order of elements matters (elements must occur in a certain order going from top to down, agreeing with the order specified in the HPXML Schema).
+* Note that in an HPXML file, the order of elements matters (elements must occur in a certain order going from top to down, agreeing with the order specified in the HPXML Schema).
 
 **Step 2.** Update the [EPValidator.xml schematron document](https://github.com/NREL/OpenStudio-HPXML/blob/master/HPXMLtoOpenStudio/resources/hpxml_schematron/EPvalidator.xml) to describe what new HPXML required/optional inputs are accepted.
 * Search through the EPValidator.xml (schematron) with a keyword to check for an existing model (if any), which may lead to a base (parent) element where the new model might be integrated. For example, To add a new child element model to a parent element 'Roof', you would search for the parent element 'Roof' if it already exist or create a new one if it does not exist yet.
