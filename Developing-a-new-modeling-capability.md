@@ -32,4 +32,4 @@ Follow these general steps to develop and add new modeling capability to OpenStu
 * Follow formatting closely to the existing documentation.
 * Make sure to follow the required HPXML Schema order in the documentation. 
 
-**Step 6.** Open a pull request, commit your changes and request for review.
+**Step 6.** Open a pull request, commit and push your changes and request for review.
