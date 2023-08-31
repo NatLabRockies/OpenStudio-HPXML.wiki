@@ -1,7 +1,7 @@
 # General steps:
 Follow these general steps to develop and add new modeling capability to OpenStudio-HPXML. Before you begin, make sure to clone the latest version of the OpenStudio-HPXML repository on your local machine and create a new branch. 
 
-**Step 1.** Update [HPXML Schema] if needed.
+**Step 1.** Update [HPXML Schema](HPXMLtoOpenStudio/resources/hpxml_schema/HPXML.xsd) if needed.
 * Look for an already existing model that you could build on top of (in which case HPXML Schema modification is **not** necessary), or make a determination if a completely new model is required (in which case the HPXML schema modification **is** necessary).
 * In an HPXML file, the order of elements matters (elements must occur in a certain order going from top to down, agreeing with the order specified in the HPXML Schema).
 
