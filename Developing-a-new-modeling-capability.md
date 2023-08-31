@@ -12,9 +12,13 @@
 
 * Each element must be created such that the schema will first search for the number of elements specified in the HPXML file and compare it against a pre-determined number. If the number of elements does not meet this criteria, the user should get an error message. 
 * If the number of elements specified in the HPXML file meets the criteria, the schematron directs the schema to then check that the option selected for that particular element belongs to a set of pre-determined options. If not, the user should get an error message. The developer should correlate the entry of the option here with what data type the HPXML schema allows for those options.
-* It is important to consider whether to make the specific element being added to the parent element should be an optional input by the user. Often times, keeping the new addition as optional helps the use of current and older versions of OpenStudio-HPXML to run without errors, so that the new addition does not become a breaking change. If the parent element is already an optional input, the child element of the parent element has to be optional as well.  
+* It is important to consider whether to make the specific element being added to the parent element should be an optional input by the user. Often times, keeping the new addition as optional helps the use of current and older versions of OpenStudio-HPXML to run without errors, so that the new addition does not become a breaking change. If the parent element is already an optional input, the child element of the parent element has to be optional as well. 
+ 
 **Step 3.** Update the [HPXML ruby class](https://github.com/NREL/OpenStudio-HPXML/blob/master/HPXMLtoOpenStudio/resources/hpxml.rb) to allow reading the new inputs from and writing the new inputs to an HPXML file.
 * It is important to remember that in an HPXML file, the order of elements must follow the order specified in the HPXML Schema.
+
 **Step 4.** Create (or update) a test/sample HPXML file that exercises the new feature. Update the ... [TODO]
+
 **Step 5.** Update the [workflow inputs documentation](https://github.com/NREL/OpenStudio-HPXML/blob/master/docs/source/workflow_inputs.rst) to describe the new inputs and its data type, constraints, etc.
+
 **Step 6.** [TODO]
