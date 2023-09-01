@@ -35,6 +35,7 @@ Follow these general steps to develop and add new modeling capability to OpenStu
 **Step 6.** Update the HPXML to OpenStudio model translation.
 * Update the [HPXMLtoOpenStudio measure](https://github.com/NREL/OpenStudio-HPXML/tree/master/HPXMLtoOpenStudio).
   * If the new HPXML input(s) are optional, update [hpxml_defaults.rb](https://github.com/NREL/OpenStudio-HPXML/blob/master/HPXMLtoOpenStudio/resources/hpxml_defaults.rb) to look for a missing value and fill in the default. Run a sample file where the optional input is not provided and verify that the `in.xml` (HPXML w/ default values) shows the correct default value for that input and has the `dataSource='software'` attribute.
+  * Update the code that creates the OpenStudio model [TODO]
 
 **Step 7.** Add tests [TODO]
 
