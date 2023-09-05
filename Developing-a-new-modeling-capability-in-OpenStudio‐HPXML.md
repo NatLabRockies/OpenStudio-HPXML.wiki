@@ -2,11 +2,11 @@ Follow these general steps to develop and add new modeling capability to OpenStu
 
 Before you begin, make sure to clone the latest version of the OpenStudio-HPXML repository on your local machine and create a new branch. You do not need any additional development tools other than installing the correct version of OpenStudio. You may also find it useful to add the openstudio executable to your PATH.
 
-### 1. Update HPXML.xsd Schema
+### 1. Update Schema
 * Look for existing inputs in the [HPXML.xsd Schema](HPXMLtoOpenStudio/resources/hpxml_schema/HPXML.xsd) to describe the modeling capability. You can refer to the [HPXML Data Dictionary](https://hpxml.nrel.gov/datadictionary) to check what is already available in HPXML or you can view the Schema in an application like [Oxygen XML](https://www.oxygenxml.com/) or [XMLSpy](https://www.altova.com/xmlspy-xml-editor).
 * If new inputs are needed and the inputs are not widely useful to other software tools, they can be new inputs under an `extension` element, in which case HPXML schema changes are not needed. If the inputs would be more widely useful to other software tools, [propose a change to the HPXML schema](https://hpxml.nrel.gov/).
 
-### 2. Update EPValidator.xml Schematron
+### 2. Update Schematron
 * The [EPValidator.xml Schematron doumentc](https://github.com/NREL/OpenStudio-HPXML/blob/master/HPXMLtoOpenStudio/resources/hpxml_schematron/EPvalidator.xml) describes what HPXML required/optional inputs are accepted by OS-HPXML.
 * It is important to consider whether the new HPXML input should be required or optional. If optional, users of OS-HPXML will not need to make changes to their software, so the new addition would not be a breaking change. However, this requires you to determine an appropriate default value if not provided in an HPXML file. For inputs that have a strong impact on simulation results (e.g., wall assembly R-value, air conditioner SEER, etc.), it is usually best to make them required. Optional inputs should usually be reserved for those that have secondary effects on simulation results or are features not easily/commonly collected (e.g., wall solar absorptance).
 * Search through EPValidator.xml to look for similar/related inputs (if any), which may lead to a parent element where the new input might be integrated. For example, to add a new child element model to a parent element 'Roof', you would search for the parent element 'Roof' if it already exist or create a new one if it does not exist yet.
@@ -20,7 +20,7 @@ Before you begin, make sure to clone the latest version of the OpenStudio-HPXML 
 * It is important to remember that in an HPXML file, the order of elements must follow the order specified in the HPXML Schema.
 * Within the HPXML ruby class, search for (or create a new) class with associated attributes. Update the methods that involve reading/writing the HPXML file.
 
-### 4. Create sample HPXML file(s)
+### 4. Create sample file(s)
 * If the modeling feature is commonly used, add new arguments to the [BuildResidentialHPXML measure](https://github.com/NREL/OpenStudio-HPXML/blob/master/BuildResidentialHPXML/measure.rb).
 * (If the modeling feature is not commonly used, ... [TODO about modifying tasks.rb directly]
 * Update [hpxml_inputs.json](https://github.com/NREL/OpenStudio-HPXML/blob/master/workflow/hpxml_inputs.json) to add new sample files with their appropriate measure arguments. The new sample file can be based on a "parent_hpxml" sample file.
@@ -32,7 +32,7 @@ Before you begin, make sure to clone the latest version of the OpenStudio-HPXML 
 * Describe the new inputs and its data type, constraints, etc. in the [workflow inputs](https://github.com/NREL/OpenStudio-HPXML/blob/master/docs/source/workflow_inputs.rst)
 * Make sure to use the correct order of elements per the HPXML Schema.
 
-### 6. Update HPXML to OpenStudio model translation
+### 6. Update model translation
 * The [HPXML to OpenStudio measure](https://github.com/NREL/OpenStudio-HPXML/tree/master/HPXMLtoOpenStudio) dictates how HPXML inputs are translated to the OpenStudio/EnergyPlus model.
 * If the new HPXML input(s) are optional, update [hpxml_defaults.rb](https://github.com/NREL/OpenStudio-HPXML/blob/master/HPXMLtoOpenStudio/resources/hpxml_defaults.rb) to look for a missing value and fill in the default. Run a sample file where the optional input is not provided and verify that the `in.xml` (HPXML w/ default values) shows the correct default value for that input and has the `dataSource='software'` attribute.
 * Update the code that creates the OpenStudio model [TODO]
