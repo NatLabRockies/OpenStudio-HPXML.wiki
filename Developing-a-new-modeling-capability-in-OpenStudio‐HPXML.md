@@ -24,6 +24,7 @@ Before you begin, make sure to clone the latest version of the OpenStudio-HPXML 
 * If the modeling feature is commonly used, add new arguments to the [BuildResidentialHPXML measure](https://github.com/NREL/OpenStudio-HPXML/blob/master/BuildResidentialHPXML/measure.rb).
 * (If the modeling feature is not commonly used, ... [TODO about modifying tasks.rb directly]
 * Update [hpxml_inputs.json](https://github.com/NREL/OpenStudio-HPXML/blob/master/workflow/hpxml_inputs.json) to add new sample files with their appropriate measure arguments. The new sample file can be based on a "parent_hpxml" sample file.
+* Create the new sample files by running the command: `openstudio tasks.rb update_hpxmls`.
 * In a command line terminal, run the newly created OpenStudio-HPXML sample file using the command: `openstudio workflow/run_simulation.rb -x my_sample_file.xml --<options>`. Try introducing some invalid inputs and verify that you get appropriate error messages per EPvalidator.xml.
 
 ### 5. Update documentation
