@@ -3,7 +3,7 @@ Follow these general steps to develop and add new modeling capability to OpenStu
 Before you begin, make sure to clone the latest version of the OpenStudio-HPXML repository on your local machine and create a new branch. You do not need any additional development tools other than installing the correct version of OpenStudio. You may also find it useful to add the openstudio executable to your PATH.
 
 ### 1. Update Schema
-* Look for existing inputs in the [HPXML.xsd Schema](HPXMLtoOpenStudio/resources/hpxml_schema/HPXML.xsd) to describe the modeling capability. You can refer to the [HPXML Data Dictionary](https://hpxml.nrel.gov/datadictionary) to check what is already available in HPXML or you can view the Schema in an application like [Oxygen XML](https://www.oxygenxml.com/) or [XMLSpy](https://www.altova.com/xmlspy-xml-editor).
+* Look for existing inputs in the [HPXML.xsd Schema](https://github.com/NREL/OpenStudio-HPXML/blob/master/HPXMLtoOpenStudio/resources/hpxml_schema/HPXML.xsd) to describe the modeling capability. You can refer to the [HPXML Data Dictionary](https://hpxml.nrel.gov/datadictionary) to check what is already available in HPXML or you can view the Schema in an application like [Oxygen XML](https://www.oxygenxml.com/) or [XMLSpy](https://www.altova.com/xmlspy-xml-editor).
 * If new inputs are needed and the inputs are not widely useful to other software tools, they can be new inputs under an `extension` element, in which case HPXML schema changes are not needed. If the inputs would be more widely useful to other software tools, [propose a change to the HPXML schema](https://hpxml.nrel.gov/).
 
 ### 2. Update Schematron
