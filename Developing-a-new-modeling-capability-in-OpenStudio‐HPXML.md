@@ -37,6 +37,7 @@ Before you begin, make sure to clone the latest version of the OpenStudio-HPXML 
 * The [HPXML to OpenStudio measure](https://github.com/NREL/OpenStudio-HPXML/tree/master/HPXMLtoOpenStudio) dictates how HPXML inputs are translated to the OpenStudio/EnergyPlus model.
 * If the new HPXML input(s) are optional, update [hpxml_defaults.rb](https://github.com/NREL/OpenStudio-HPXML/blob/master/HPXMLtoOpenStudio/resources/hpxml_defaults.rb) to look for a missing value and fill in the default. Run a sample file where the optional input is not provided and verify that the `in.xml` (HPXML w/ default values) shows the correct default value for that input and has the `dataSource='software'` attribute.
 * Update the code that creates the OpenStudio model. Refer to the [OpenStudio SDK documentation](https://openstudio-sdk-documentation.s3.amazonaws.com/index.html) when interacting with OpenStudio model objects.
+* Run the command `openstudio tasks.rb update_measures`, which will 1) use [RuboCop](https://rubocop.org/) to automatically reformat the ruby code to use a consistent style and/or provide warnings or syntax errors, and 2) update the OpenStudio measure.xml files.
 * Run a simulation using your sample file and verify that the EnergyPlus IDF input file appropriately reflects your changes.
 
 ### 7. Add tests [TODO]
