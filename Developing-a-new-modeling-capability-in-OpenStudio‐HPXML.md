@@ -1,15 +1,15 @@
-Follow these general steps to develop and add new modeling capability to OpenStudio-HPXML.
+Follow these general steps to develop and add new modeling capability to OpenStudio-HPXML. Not all steps will apply to every situation.
 
 Before you begin, make sure to clone the latest version of the OpenStudio-HPXML repository on your local machine and create a new branch. You do not need any additional development tools other than installing the correct version of OpenStudio. You may also find it useful to add the openstudio executable to your PATH.
 
 ### 1. Open a pull request (PR)
 * Create a new branch for your development and open a (draft) GitHub Pull Request once you have started committing/pushing your source code changes. This lets other developers know what you are working on, and makes it easy to see commits, diffs, etc.
 
-### 2. Update Schema
+### 2. Update HPXML Schema
 * Look for existing inputs in the [HPXML.xsd Schema](https://github.com/NREL/OpenStudio-HPXML/blob/master/HPXMLtoOpenStudio/resources/hpxml_schema/HPXML.xsd) to describe the modeling capability. You can refer to the [HPXML Data Dictionary](https://hpxml.nrel.gov/datadictionary) to check what is already available in HPXML or you can view the Schema in an application like [Oxygen XML](https://www.oxygenxml.com/) or [XMLSpy](https://www.altova.com/xmlspy-xml-editor).
 * If new inputs are needed and the inputs are not widely useful to other software tools, they can be new inputs under an `extension` element, in which case HPXML schema changes are not needed. If the inputs would be more widely useful to other software tools, [propose a change to the HPXML schema](https://hpxml.nrel.gov/).
 
-### 3. Update Schematron
+### 3. Update Schematron Validator
 * The [EPValidator.xml Schematron document](https://github.com/NREL/OpenStudio-HPXML/blob/master/HPXMLtoOpenStudio/resources/hpxml_schematron/EPvalidator.xml) describes what HPXML required/optional inputs are accepted by OS-HPXML.
 * It is important to consider whether the new HPXML input should be required or optional. If optional, users of OS-HPXML will not need to make changes to their software, so the new addition would not be a breaking change. However, this requires you to determine an appropriate default value if not provided in an HPXML file. For inputs that have a strong impact on simulation results (e.g., wall assembly R-value, air conditioner SEER, etc.), it is usually best to make them required. Optional inputs should usually be reserved for those that have secondary effects on simulation results or are features not easily/commonly collected (e.g., wall solar absorptance).
 * Search through EPValidator.xml to look for similar/related inputs (if any), which may lead to a parent element where the new input might be integrated. For example, to add a new child element model to a parent element 'Roof', you would search for the parent element 'Roof' if it already exist or create a new one if it does not exist yet.
