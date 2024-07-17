@@ -48,7 +48,7 @@ Before you begin, make sure to clone the latest version of the OpenStudio-HPXML 
 ### 9. Update PR for code review
 * Pull the base branch into your branch so that it is up to date; CI tests will not run unless your branch is up to date. When doing so, there may be source code conflicts that have to be resolved. For certain files (`measure.xml` or `results_*.csv`), you can arbitrarily resolve conflicts because the files are automatically generated. For all other files, you will have to carefully resolve the conflicts by incorporating changes to the same lines of code that occurred in both your branch and the base branch.
 * Double-check you don't have any temporary debug code (like print statements).
-* Address any CI test failures until all tests are passing.
+* Go through the PR checklist and make sure all relevant items are completed and checked. For example, make sure `openstudio tasks.rb update_measures` has been run, review changes to sample file simulation results, etc.
 
 ### 10. Request code review
 * Mark your pull request as ready for review (no longer draft) and request review from another developer.
