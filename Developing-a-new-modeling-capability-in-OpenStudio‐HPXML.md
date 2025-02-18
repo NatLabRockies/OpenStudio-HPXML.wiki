@@ -1,6 +1,6 @@
 Follow these general steps to develop and add new modeling capability to OpenStudio-HPXML. Not all steps will apply to every situation.
 
-Before you begin, make sure to clone the latest version of the OpenStudio-HPXML repository on your local machine and create a new branch. You do not need any additional development tools other than installing the correct version of OpenStudio. You may also find it useful to add the openstudio executable to your PATH.
+Before you begin, make sure to clone the latest version of the OpenStudio-HPXML repository on your local machine and create a new branch. You do not need any additional development tools other than installing the correct version of OpenStudio. You may also find it useful to add the openstudio executable (located typically at C:\openstudio-X.X.X\bin) to your PATH. Some terminal commands, such as openstudio tasks.rb, depend on pointing to the correct (i.e. latest) version of OpenStudio.
 
 ### 1. Open a pull request (PR)
 * Create a new branch for your development and open a (draft) GitHub Pull Request once you have started committing/pushing your source code changes. This lets other developers know what you are working on, and makes it easy to see commits, diffs, etc.
